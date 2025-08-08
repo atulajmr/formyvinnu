@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 5 Months 💕</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyN3hqeW16NWE0cWtxY2RwdHQ2MmMzeG1pcHE1bHphZGNxZml6c3F0OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/U1iFjsL5EaLgk/source.gif') center/cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+  .screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,240,245,0.6); /* semi-transparent pink overlay */
+    transition: opacity 1s ease;
+    z-index: 100;
+  }
+  }
+  .screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,240,245,0.98);
+    transition: opacity 1s ease;
+    z-index: 100;
+  }
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  button {
+    margin-top: 20px;
+    background: #ffb6d5;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 1.2em;
+    cursor: pointer;
+  }
+  /* Envelope */
+  .envelope {
+    position: relative;
+    width: 350px;
+    height: 220px;
+    margin: 20px auto;
+    perspective: 1000px;
+  }
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(#ffb6d5, #ffcce0);
+    border: 1px solid #f8a1c4;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    cursor: pointer;
+    z-index: 2;
+  }
+  .letter {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-sizing: border-box;
+    transform: translateY(-100%);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+    opacity: 0;
+    z-index: 1;
+    font-size: 1.1rem;
+    font-family: 'Homemade Apple', cursive;
+  }
+  .open .flap {
+    transform: rotateX(-180deg);
+  }
+  .open .letter {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  /* Hearts */
+  .heart {
+    position: fixed;
+    font-size: 2rem;
+    animation: floatUp 4s linear infinite;
+    color: pink;
+    z-index: 50;
+  }
+  @keyframes floatUp {
+    0% {transform: translateY(0) scale(1); opacity: 1;}
+    100% {transform: translateY(-800px) scale(1.5); opacity: 0;}
+  }
+  /* Lyrics */
+  .lyrics {
+    background: rgba(255,255,255,0.85);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 500px;
+    font-size: 1.1rem;
+    color: #d63384;
+    font-family: 'Dancing Script', cursive;
+  }
+  .spotify-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 14px;
+    border: 1px solid #ffcce0;
+    border-radius: 20px;
+    background: #fff0f5;
+    color: #d63384;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  /* Minecraft font */
+  @font-face {
+    font-family: 'Minecraft';
+    src: url('https://dl.dropboxusercontent.com/scl/fi/t1k5u4dq9q9i9h3sl53uw/minecraft.ttf?rlkey=kk35as2poyuxksl2h6fjkpg3z&dl=0') format('truetype');
+  }
+  .final-text {
+    font-family: 'Minecraft', monospace;
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+    background: rgba(0,0,0,0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+    white-space: pre-wrap;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Homemade+Apple&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Screen 1: Question -->
+<div class="screen" id="screen1">
+  <h1>Will you be with me forever?</h1>
+  <div>
+    <button onclick="yesAnswer()">Yes 💖</button>
+    <button onclick="noAnswer(this)">No 💔</button>
+  </div>
+</div>
+
+<!-- Screen 2: Intro -->
+<div class="screen hidden" id="screen2">
+  <button onclick="showLetter()">For you 💌 click me!</button>
+</div>
+
+<!-- Screen 3: Letter -->
+<div class="screen hidden" id="screen3">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h2>dear vinnu,</h2>
+      <p>happy 5 months to our autistic, yet always together asses. I love you more than words could ever explain and I can't wait to see where life takes us. I love you, always.</p>
+    </div>
+  </div>
+  <p style="font-size: 0.9em; color: #f48fb1;">Click the envelope flap to open the letter ✉️</p>
+</div>
+
+<!-- Screen 4: Song & Lyrics -->
+<div class="screen hidden" id="screen4">
+  <div class="lyrics">
+    Love you through the better days<br>
+    Love you through the rainy ones<br>
+    Champion, you're number one, yeah, that's true<br>
+    I guess what I'm sayin', I guess what I'm sayin'<br>
+    I guess what I'm sayin' is, I<br>
+    I fuckin' love you
+    <br>
+    <a class="spotify-btn" href="https://open.spotify.com/track/4syvheknynGI8nQoIQARXE?si=d7fae201bed84e68" target="_blank">🎵 Click to listen</a>
+  </div>
+</div>
+
+<!-- Screen 5: Final -->
+<div class="screen hidden" id="screen5">
+  <div class="final-text" id="finalText"></div>
+  <button onclick="showImageScreen()">See something special 💗</button>
+</div>
+
+<!-- Screen 6: Image -->
+<div class="screen hidden" id="screenImage">
+  <img src="https://i.pinimg.com/736x/a3/ef/b6/a3efb6d3d92b4169e2921b9b87cff426.jpg" alt="Special" style="max-width: 80%; border-radius: 15px; box-shadow: 0 0 15px rgba(255,255,255,0.7);">
+</div>
+
+<script>
+function hideAllScreens() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+}
+
+function yesAnswer() {
+  hideAllScreens();
+  document.getElementById('screen2').classList.remove('hidden');
+}
+function noAnswer(btn) {
+  btn.style.display = 'none';
+  let msg = document.createElement('p');
+  msg.innerText = "Wrong answer 😏";
+  msg.style.color = "#d63384";
+  document.getElementById('screen1').appendChild(msg);
+}
+function showLetter() {
+  hideAllScreens();
+  document.getElementById('screen3').classList.remove('hidden');
+}
+const envelope = document.getElementById('envelope');
+envelope.addEventListener('click', () => {
+  envelope.classList.toggle('open');
+  if (envelope.classList.contains('open')) {
+    spawnHearts();
+    setTimeout(()=>{
+      hideAllScreens();
+      document.getElementById('screen4').classList.remove('hidden');
+      setTimeout(()=>{
+        hideAllScreens();
+        document.getElementById('screen5').classList.remove('hidden');
+        typeWriter("I love you!!!", document.getElementById('finalText'));
+      }, 5000);
+    }, 3000);
+  }
+});
+function spawnHearts() {
+  const hearts = ["💖","💕","💓","💞","💗"];
+  for (let i=0; i<20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 4000);
+  }
+}
+function typeWriter(text, element, i=0) {
+  if (i < text.length) {
+    element.textContent += text.charAt(i);
+    setTimeout(()=>typeWriter(text, element, i+1), 150);
+  }
+}
+function showImageScreen() {
+  hideAllScreens();
+  document.getElementById('screenImage').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
